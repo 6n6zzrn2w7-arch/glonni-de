@@ -382,6 +382,9 @@ footer .meta a:hover{color:var(--hl)}
 .sd-txt{display:flex;flex-direction:column;align-items:flex-start;gap:4px}
 .sd-k{font-family:var(--brush);color:var(--hl);font-size:clamp(1.8rem,3.6vw,2.6rem);line-height:1;transform:rotate(-2deg);text-shadow:0 3px 0 rgba(0,0,0,.18)}
 .sd-d{font-family:var(--display);font-weight:800;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(1.25rem,2.4vw,1.7rem);line-height:1.1}
+.sd-o{display:inline-flex;align-items:center;gap:.35em;margin-top:.3rem;font-family:var(--display);font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(.95rem,1.6vw,1.15rem);color:var(--hl);text-decoration:none}
+.sd-o svg{width:1.15em;height:1.15em;flex:none;color:#fff}
+.sd-o:hover{text-decoration:underline}
 .addcal-btn{margin-top:10px;font-size:.95rem;padding:.6em 1.15em}
 .card.when{background:var(--red);color:#fff;border-color:var(--red)}
 .card.when:hover{background:#FFD24F}
@@ -451,6 +454,21 @@ footer .meta a:hover{color:var(--hl)}
 .join p{color:#fff;opacity:.95;margin-top:.4rem;max-width:32em}
 @media (max-width:640px){.join{text-align:center;justify-content:center}}
 
+
+/* ANFAHRT / GOOGLE MAPS (Zwei-Klick) */
+.anfahrt{margin-top:48px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:0;background:#fff;border-radius:28px;overflow:hidden;box-shadow:0 2px 0 #DCE6F3,0 18px 44px rgba(13,59,122,.14)}
+.an-txt{padding:40px 36px}
+.an-txt h3{font-size:clamp(1.8rem,3.2vw,2.5rem);color:var(--navy);margin:.3rem 0 .8rem}
+.an-txt address{font-style:normal;font-weight:600;color:var(--ink);line-height:1.5}
+.an-txt p{color:var(--muted);margin:.8rem 0 1.4rem}
+.an-map{position:relative;min-height:380px;background:#DDE6EE url(media/halftone-blau.svg) no-repeat 0 0/70% auto}
+.an-map iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.an-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px}
+.an-ph>svg{width:54px;height:54px;color:var(--red);filter:drop-shadow(0 4px 0 rgba(0,0,0,.12))}
+.an-ph small{max-width:30em;color:var(--ink);font-size:.85rem;line-height:1.45}
+.an-ph small a{color:var(--navy)}
+@media (max-width:760px){.anfahrt{grid-template-columns:1fr}.an-txt{padding:30px 24px;text-align:center}.an-map{min-height:320px}}
+
 /* ===== Einheitlicher Button-Stil (wie „Anmelden“) ===== */
 .btn{position:relative;overflow:hidden;isolation:isolate;border:2px solid rgba(16,35,63,.9);letter-spacing:.07em}
 .btn::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:45%;z-index:-1;pointer-events:none;
@@ -519,6 +537,7 @@ footer .meta a:hover{color:var(--hl)}
         <div class="sd-txt">
           <span class="sd-k">Save the Date!</span>
           <span class="sd-d">Sonntag, 17. Januar 2027</span>
+          <a class="sd-o" href="#anfahrt"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Skilift Tenneladen · Niederau (Tirol)</a>
           <button class="btn btn-y addcal-btn" type="button" data-addcal><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M12 13.5v5M9.5 16h5"/></svg>In meinen Kalender</button>
         </div>
       </div>
@@ -634,6 +653,22 @@ footer .meta a:hover{color:var(--hl)}
     </div>
     <div class="planframe rv d2">
       <iframe src="karte.html?embed=1" title="Geländeplan Glonni Cup 2027 am Skilift Tenneladen" loading="lazy"></iframe>
+    </div>
+    <div class="anfahrt rv" id="anfahrt">
+      <div class="an-txt">
+        <span class="kicker">Anfahrt</span>
+        <h3>Skilift Tenneladen<br>in Niederau</h3>
+        <address>Grafenweg 312 (beim Restaurant Tennladen)<br>6314 Wildschönau-Niederau, Tirol</address>
+        <p>Parkplatz direkt an der Talstation des Arenalifts. Anfahrt über die Inntalautobahn, Ausfahrt Wörgl-Ost, dann Richtung Wildschönau.</p>
+        <a class="btn btn-n" href="https://www.google.com/maps/dir/?api=1&amp;destination=Restaurant+Tennladen,+Grafenweg+312,+6314+Wildsch%C3%B6nau" target="_blank" rel="noopener">Route planen</a>
+      </div>
+      <div class="an-map" id="anMap">
+        <div class="an-ph">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>
+          <button class="btn btn-y" type="button" id="anLoad">Google-Karte laden</button>
+          <small>Beim Laden werden Daten (z. B. Ihre IP-Adresse) an Google übertragen. Mehr in der <a href="datenschutz.html#maps">Datenschutzerklärung</a>.</small>
+        </div>
+      </div>
     </div>
   </div>
 </section>
@@ -787,6 +822,13 @@ footer .meta a:hover{color:var(--hl)}
 (function(){
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+
+  // Google Maps erst nach Klick laden (Datenschutz)
+  var anL=document.getElementById('anLoad');
+  if(anL) anL.addEventListener('click',function(){
+    var m=document.getElementById('anMap');
+    m.innerHTML='<iframe title="Google Maps: Skilift Tenneladen, Niederau" src="https://maps.google.com/maps?q=Restaurant+Tennladen,+Grafenweg+312,+6314+Wildsch%C3%B6nau&z=15&output=embed" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>';
+  });
   // Beim Öffnen immer ganz oben starten (kein gemerkter Scroll-Stand, kein Sprung zu #anker)
   if('scrollRestoration' in history) history.scrollRestoration='manual';
   // Ausnahme: Links von anderen Seiten auf einen Abschnitt (z. B. index.html#orga-team)
