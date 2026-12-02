@@ -10,18 +10,6 @@
 # RewriteCond %{HTTP_HOST} ^www\. [NC]
 # RewriteRule ^ https://glonni.de%{REQUEST_URI} [R=301,L]
 
-# ---- 2) Passwortschutz für die gesamte Website ----
-# Benutzer: glonni  ·  Passwort wird nur als Prüfsumme gespeichert.
-# Zum Entfernen (Website öffentlich machen) diesen Block bis "Ende Passwortschutz" löschen.
-AuthType Basic
-AuthName "Glonni Cup - geschuetzter Entwurf"
-AuthBasicProvider file
-AuthUserFile /dev/null
-<RequireAny>
-  Require expr "sha1(%{HTTP:Authorization}) == '39fdeda45596c24d94b398045739016999381cf7'"
-  Require valid-user
-</RequireAny>
-# ---- Ende Passwortschutz ----
 
 # ---- 3) Sicherheits-Header ----
 <IfModule mod_headers.c>
