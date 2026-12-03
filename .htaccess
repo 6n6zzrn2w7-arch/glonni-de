@@ -4,8 +4,6 @@
 # https bei IONOS antwortet derzeit nicht (Timeout). Wieder einschalten, sobald
 # https://glonni.de zuverlässig lädt:
 # RewriteEngine On
-# Adventskalender wieder offline: alte Links zur Startseite
-RewriteRule ^adventskalender(\.html)?$ / [R=302,L]
 # RewriteCond %{HTTPS} !=on
 # RewriteCond %{SERVER_PORT} !=443
 # RewriteRule ^ https://glonni.de%{REQUEST_URI} [R=301,L]
